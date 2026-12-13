@@ -547,11 +547,15 @@ a:hover {
   border-color: var(--contact-accent);
 }
 
+.contact-links a:last-child {
+  border-bottom: 0;
+}
+
 .contact-note {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--contact-note);
-  margin-top: 1.1rem;
+  margin-top: 1.6rem;
 }
 
 .site-footer {
