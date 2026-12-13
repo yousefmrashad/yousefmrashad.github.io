@@ -17,7 +17,7 @@ export const experience = {
 
 export const heroFacts = [
   { label: 'Education', value: 'BSc 4.0 GPA with Honours, MSc in progress' },
-  { label: 'Focus', value: 'Deep learning, intelligent systems, and Python backends' },
+  { label: 'Focus', value: 'Autonomous and embodied AI, retrieval-augmented and agentic LLM systems, and production Python services' },
   { label: 'Availability', value: 'Based in Egypt. Remote roles or relocation, immediate start' }
 ];
 
