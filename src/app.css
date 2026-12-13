@@ -1,23 +1,23 @@
 :root {
   color-scheme: light;
-  --paper: #faf6ef;
-  --paper-deep: #f3ecdf;
-  --card: #fffdf8;
-  --ink: #2a2016;
-  --ink-soft: #5d5040;
-  --muted: #6f6a5e;
-  --line: #ddd2ba;
-  --accent: #98662c;
-  --accent-dark: #7d5220;
-  --sage: #5f7a5e;
-  --topbar-bg: rgba(250, 246, 239, 0.92);
-  --shadow: rgba(42, 32, 22, 0.1);
-  --contact-bg: #2e2318;
-  --contact-text: #faf6ef;
-  --contact-muted: #cbbda3;
-  --contact-line: rgba(250, 246, 239, 0.35);
-  --contact-accent: #eac482;
-  --contact-note: #b3a48c;
+  --paper: #F4F6F5;
+  --paper-deep: #DDE5E0;
+  --card: #E6EAE8;
+  --ink: #181D1B;
+  --ink-soft: #44504B;
+  --muted: #55635C;
+  --line: #C9D2CC;
+  --accent: #3A5A40;
+  --accent-dark: #2F4A35;
+  --sage: #446656;
+  --topbar-bg: rgba(244, 246, 245, 0.92);
+  --shadow: rgba(24, 29, 27, 0.12);
+  --contact-bg: #19201E;
+  --contact-text: #EAECEB;
+  --contact-muted: #B9C2BE;
+  --contact-line: rgba(234, 236, 235, 0.28);
+  --contact-accent: #9DBCA4;
+  --contact-note: #93A69B;
   --max: 1120px;
   --radius: 18px;
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -28,47 +28,47 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --paper: #14110d;
-    --paper-deep: #1c1712;
-    --card: #251e16;
-    --ink: #f0e7d3;
-    --ink-soft: #cbbda3;
-    --muted: #a99b82;
-    --line: #3d3327;
-    --accent: #d29a4e;
-    --accent-dark: #eac482;
-    --sage: #9fb4a0;
-    --topbar-bg: rgba(20, 17, 13, 0.92);
+    --paper: #111514;
+    --paper-deep: #151C1A;
+    --card: #19201E;
+    --ink: #EAECEB;
+    --ink-soft: #B9C2BE;
+    --muted: #8A9A92;
+    --line: #2D3A35;
+    --accent: #84A98C;
+    --accent-dark: #9DBCA4;
+    --sage: #93B29A;
+    --topbar-bg: rgba(17, 21, 20, 0.92);
     --shadow: rgba(0, 0, 0, 0.45);
-    --contact-bg: #2e2318;
-    --contact-text: #f0e7d3;
-    --contact-muted: #cbbda3;
-    --contact-line: rgba(240, 231, 211, 0.28);
-    --contact-accent: #eac482;
-    --contact-note: #b3a48c;
+    --contact-bg: #19201E;
+    --contact-text: #EAECEB;
+    --contact-muted: #B9C2BE;
+    --contact-line: rgba(234, 236, 235, 0.28);
+    --contact-accent: #9DBCA4;
+    --contact-note: #93A69B;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --paper: #14110d;
-  --paper-deep: #1c1712;
-  --card: #251e16;
-  --ink: #f0e7d3;
-  --ink-soft: #cbbda3;
-  --muted: #a99b82;
-  --line: #3d3327;
-  --accent: #d29a4e;
-  --accent-dark: #eac482;
-  --sage: #9fb4a0;
-  --topbar-bg: rgba(20, 17, 13, 0.92);
+  --paper: #111514;
+  --paper-deep: #151C1A;
+  --card: #19201E;
+  --ink: #EAECEB;
+  --ink-soft: #B9C2BE;
+  --muted: #8A9A92;
+  --line: #2D3A35;
+  --accent: #84A98C;
+  --accent-dark: #9DBCA4;
+  --sage: #93B29A;
+  --topbar-bg: rgba(17, 21, 20, 0.92);
   --shadow: rgba(0, 0, 0, 0.45);
-  --contact-bg: #2e2318;
-  --contact-text: #f0e7d3;
-  --contact-muted: #cbbda3;
-  --contact-line: rgba(240, 231, 211, 0.28);
-  --contact-accent: #eac482;
-  --contact-note: #b3a48c;
+  --contact-bg: #19201E;
+  --contact-text: #EAECEB;
+  --contact-muted: #B9C2BE;
+  --contact-line: rgba(234, 236, 235, 0.28);
+  --contact-accent: #9DBCA4;
+  --contact-note: #93A69B;
 }
 
 * {
