@@ -18,12 +18,22 @@
   let trackEl = $state<HTMLDivElement | null>(null);
   let railAwake = $state(false);
   let fadeTimer: ReturnType<typeof setTimeout> | undefined;
+  let labelPulse = $state(false);
+  let labelTimer: ReturnType<typeof setTimeout> | undefined;
 
   function wakeRail() {
     railAwake = true;
     if (fadeTimer) clearTimeout(fadeTimer);
     fadeTimer = setTimeout(() => {
       if (!dragging) railAwake = false;
+    }, 2600);
+  }
+
+  function pulseLabel() {
+    labelPulse = true;
+    if (labelTimer) clearTimeout(labelTimer);
+    labelTimer = setTimeout(() => {
+      labelPulse = false;
     }, 2600);
   }
 
@@ -59,6 +69,7 @@
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
       idx = stops.length - 1;
     }
+    if (idx !== activeIndex) pulseLabel();
     activeIndex = idx;
     thumbPct = pctForIndex(idx);
   }
@@ -66,6 +77,7 @@
   function goTo(index: number) {
     const el = document.getElementById(stops[index].id);
     if (!el) return;
+    pulseLabel();
     activeIndex = index;
     thumbPct = pctForIndex(index);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -136,6 +148,7 @@
       window.removeEventListener('resize', updateActiveFromScroll);
       observer?.disconnect();
       if (fadeTimer) clearTimeout(fadeTimer);
+      if (labelTimer) clearTimeout(labelTimer);
       document.documentElement.classList.remove('rail-dragging');
     };
   });
@@ -151,6 +164,7 @@
   class="side-rail"
   class:dragging={dragging}
   class:awake={railAwake}
+  class:label-pulse={labelPulse}
   aria-label="Page sections"
   onpointerenter={holdRail}
   onpointerleave={wakeRail}
