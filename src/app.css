@@ -869,15 +869,11 @@ html.rail-dragging * {
   }
 }
 
-.contact-links a:last-child {
-  border-bottom: 0;
-}
-
-.contact-note {
+.contact-panel .contact-note {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--contact-note);
-  margin-top: 1.6rem;
+  margin-top: 0.9rem;
 }
 
 .site-footer {

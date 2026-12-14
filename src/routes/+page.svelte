@@ -380,9 +380,11 @@
             <p class="entry-institution">{certification.meta}</p>
           </div>
           <div class="entry-body">
-            <a class="cert-link" href={certification.href} target="_blank" rel="noreferrer">
-              Verification ↗
-            </a>
+            {#if certification.href}
+              <a class="cert-link" href={certification.href} target="_blank" rel="noreferrer">
+                Verification ↗
+              </a>
+            {/if}
           </div>
         </article>
       {/each}
