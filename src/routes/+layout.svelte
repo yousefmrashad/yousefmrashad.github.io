@@ -19,6 +19,14 @@
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     } catch (e) {}
   }
+
+  function scrollToTop() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 </script>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -50,7 +58,7 @@
 
 <footer class="site-footer">
   <div class="shell footer-inner">
-    <span>© {year} {profile.name}</span>
-    <span>{profile.location}</span>
+    <span>© {year} {profile.name} · Set in Fraunces, Newsreader, and IBM Plex Mono · Built with SvelteKit</span>
+    <button class="footer-top" type="button" onclick={scrollToTop}>Back to top ↑</button>
   </div>
 </footer>
