@@ -1,16 +1,16 @@
 :root {
   color-scheme: light;
-  --paper: #F4F6F5;
-  --paper-deep: #DDE5E0;
-  --card: #E6EAE8;
-  --ink: #181D1B;
-  --ink-soft: #44504B;
-  --muted: #55635C;
-  --line: #C9D2CC;
+  --paper: #F5F0E6;
+  --paper-deep: #E8DFCB;
+  --card: #EEE7D6;
+  --ink: #1E1C17;
+  --ink-soft: #4B473C;
+  --muted: #675F50;
+  --line: #D9CFB8;
   --accent: #3A5A40;
   --accent-dark: #2F4A35;
   --sage: #446656;
-  --topbar-bg: rgba(244, 246, 245, 0.92);
+  --topbar-bg: rgba(245, 240, 230, 0.92);
   --shadow: rgba(24, 29, 27, 0.12);
   --contact-bg: #19201E;
   --contact-text: #EAECEB;
