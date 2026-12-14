@@ -19,6 +19,9 @@
   --contact-accent: #9DBCA4;
   --contact-note: #93A69B;
   --max: 1120px;
+  /* Right gutter kept clear for the fixed side rail and its label. */
+  --rail-space: 7rem;
+  --content-left: clamp(1.25rem, 4vw, 3.5rem);
   --radius: 18px;
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --text: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -127,8 +130,8 @@ a:hover {
 }
 
 .shell {
-  width: min(100% - 2.5rem, var(--max));
-  margin-inline: auto;
+  width: min(100% - var(--content-left) - var(--rail-space), var(--max));
+  margin-inline: var(--content-left) auto;
 }
 
 .theme-toggle {
@@ -170,11 +173,11 @@ a:hover {
 
 .side-rail {
   position: fixed;
-  right: 0.35rem;
+  right: 1rem;
   top: 50%;
   transform: translateY(-50%);
   z-index: 25;
-  width: 56px;
+  width: 44px;
   height: min(48vh, 360px);
   opacity: 0.28;
   transition: opacity 0.45s ease;
@@ -228,7 +231,7 @@ a:hover {
   position: absolute;
   left: 0;
   top: 0;
-  width: 56px;
+  width: 44px;
   height: 28px;
   transform: translateY(-50%);
   display: flex;
@@ -244,7 +247,7 @@ a:hover {
 
 .side-dot {
   display: block;
-  width: 10px;
+  width: 8px;
   height: 2px;
   border-radius: 999px;
   background: var(--muted);
@@ -256,17 +259,17 @@ a:hover {
 .side-rail:hover .side-dot,
 .side-rail:focus-within .side-dot,
 .side-rail.dragging .side-dot {
-  width: 14px;
+  width: 11px;
 }
 
 .side-stop:hover .side-dot,
 .side-stop:focus-visible .side-dot {
-  width: 24px;
+  width: 18px;
   background: var(--accent-dark);
 }
 
 .side-stop.active .side-dot {
-  width: 22px;
+  width: 18px;
   background: var(--accent-dark);
 }
 
@@ -274,7 +277,7 @@ a:hover {
   position: absolute;
   right: 8px;
   top: 0;
-  width: 26px;
+  width: 20px;
   height: 3px;
   transform: translate(50%, -50%);
   border-radius: 999px;
@@ -290,7 +293,7 @@ a:hover {
 .side-rail:hover .side-thumb,
 .side-rail:focus-within .side-thumb,
 .side-rail.dragging .side-thumb {
-  width: 36px;
+  width: 28px;
   background: var(--accent-dark);
 }
 
@@ -904,6 +907,11 @@ html.reveal-on .reveal.in {
 }
 
 @media (max-width: 920px) {
+  :root {
+    /* Slimmer rail here; the gutter still keeps its label clear of content. */
+    --rail-space: 4.25rem;
+  }
+
   .hero-grid,
   .contact-panel {
     grid-template-columns: 1fr;
@@ -927,20 +935,48 @@ html.reveal-on .reveal.in {
   }
 
   .side-rail {
-    right: 0.55rem;
+    right: 0.75rem;
+    width: 40px;
     height: min(42vh, 320px);
   }
 
-  .side-thumb-label {
-    display: none;
+  .side-stop {
+    width: 40px;
   }
 
-  .side-rail.dragging .side-thumb-label {
-    display: none;
+  .side-thumb {
+    width: 16px;
+  }
+
+  .side-rail.awake .side-thumb,
+  .side-rail:hover .side-thumb,
+  .side-rail:focus-within .side-thumb,
+  .side-rail.dragging .side-thumb {
+    width: 24px;
+  }
+
+  .side-rail.dragging .side-thumb {
+    transform: translate(50%, -50%);
+  }
+
+  /* Text shows while dragging/focused, and briefly on reaching a section. */
+  .side-rail.awake .side-thumb-label,
+  .side-rail:hover .side-thumb-label {
+    opacity: 0;
+  }
+
+  .side-rail.dragging .side-thumb-label,
+  .side-rail:focus-within .side-thumb-label,
+  .side-rail.label-pulse .side-thumb-label {
+    opacity: 1;
   }
 }
 
 @media (max-width: 560px) {
+  :root {
+    --rail-space: 3.75rem;
+  }
+
   body {
     font-size: 16px;
   }
@@ -951,17 +987,24 @@ html.reveal-on .reveal.in {
   }
 
   .side-rail {
-    right: 0.2rem;
-    width: 52px;
+    right: 0.5rem;
+    width: 36px;
   }
 
   .side-stop {
-    width: 52px;
+    width: 36px;
   }
 
   .side-thumb {
-    width: 22px;
+    width: 14px;
     height: 3px;
+  }
+
+  .side-rail.awake .side-thumb,
+  .side-rail:hover .side-thumb,
+  .side-rail:focus-within .side-thumb,
+  .side-rail.dragging .side-thumb {
+    width: 20px;
   }
 }
 
