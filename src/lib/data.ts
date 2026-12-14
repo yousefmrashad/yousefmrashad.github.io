@@ -112,7 +112,13 @@ export const skillGroups = [
   }
 ];
 
-export const certifications = [
+export type Certification = {
+  title: string;
+  meta: string;
+  href?: string;
+};
+
+export const certifications: Certification[] = [
   {
     title: 'PyTorch for Deep Learning Professional Certificate',
     meta: 'DeepLearning.AI / Coursera · Aug 2026',
@@ -127,6 +133,15 @@ export const certifications = [
     title: 'Machine Learning Specialization',
     meta: 'DeepLearning.AI / Coursera · May 2023',
     href: 'https://www.coursera.org/account/accomplishments/specialization/7R9DMF83DJ2Q'
+  },
+  {
+    title: 'Introduction to Containers with Docker, Kubernetes & OpenShift',
+    meta: 'IBM / Coursera · Apr 2025',
+    href: 'https://www.coursera.org/account/accomplishments/verify/15ECKG7IS5SV'
+  },
+  {
+    title: 'IELTS',
+    meta: 'Band 8.0 · English proficiency'
   }
 ];
 
