@@ -100,10 +100,77 @@ export const skillGroups = [
   },
   {
     title: 'AI and retrieval',
-    skills: ['LLM applications', 'RAG architectures', 'pgvector', 'Weaviate', 'LangChain', 'TEI embeddings and reranking']
+    skills: ['LLM applications', 'RAG architectures', 'LangGraph', 'LangChain', 'pgvector', 'Weaviate', 'TEI embeddings and reranking']
   },
   {
-    title: 'ML and research',
-    skills: ['PyTorch in research and coursework', 'Scikit-learn', 'Fine-tuning and quantization', 'Literature synthesis']
+    title: 'ML and deep learning',
+    skills: ['Advanced deep learning with PyTorch', 'Fine-tuning and quantization', 'Hugging Face ecosystem', 'Scikit-learn']
+  },
+  {
+    title: 'Cloud and infrastructure',
+    skills: ['AWS', 'Infrastructure as code (Pulumi)', 'Docker', 'Kubernetes']
+  }
+];
+
+export const certifications = [
+  {
+    title: 'PyTorch for Deep Learning Professional Certificate',
+    meta: 'DeepLearning.AI / Coursera · Aug 2026',
+    href: 'https://coursera.org/verify/professional-cert/JL20UCXHJRZB'
+  },
+  {
+    title: 'Deep Learning Specialization',
+    meta: 'DeepLearning.AI / Coursera · Sep 2023',
+    href: 'https://www.coursera.org/account/accomplishments/specialization/JGQQENEUHUQU'
+  },
+  {
+    title: 'Machine Learning Specialization',
+    meta: 'DeepLearning.AI / Coursera · May 2023',
+    href: 'https://www.coursera.org/account/accomplishments/specialization/7R9DMF83DJ2Q'
+  }
+];
+
+export const toyingProjects: Project[] = [
+  {
+    title: 'ydlx',
+    meta: 'Side project · Python CLI · PyPI',
+    description:
+      'An interactive terminal dashboard and downloader built on yt-dlp, replacing raw parameter strings with guided menus, universal codec presets, and smart output routing.',
+    points: [
+      'Interactive dashboard for metadata, resolution choice, audio extraction, subtitles, and browser-cookie sources',
+      'Universal MP4 preset (H.264 + AAC), SponsorBlock skipping, and separate audio and video download folders',
+      'Published on PyPI for Python 3.11+; pytest, Ruff, and basedpyright checks in CI on Linux and Windows'
+    ],
+    tags: ['Python', 'yt-dlp', 'Rich', 'PyPI'],
+    href: 'https://github.com/yousefmrashad/ydlx',
+    linkLabel: 'View ydlx on GitHub'
+  },
+  {
+    title: 'price-frontier',
+    meta: 'Side project · Python CLI',
+    description:
+      'Cache-aware blended dollar-per-million-token pricing for OpenRouter models and providers, collapsing prompt, completion, and cache rates into one comparable number.',
+    points: [
+      'Parameterized blend for cache-hit rate, cache-write share, and output ratio, with provider-level deltas against the model headline price',
+      'Table, JSON, and interactive cost-versus-throughput plot with the Pareto frontier drawn over live endpoint stats',
+      '70+ network-free tests covering the blend arithmetic, percentile parsing, and intelligence-index discovery'
+    ],
+    tags: ['Python', 'OpenRouter', 'CLI'],
+    href: 'https://github.com/yousefmrashad/price-frontier',
+    linkLabel: 'View price-frontier on GitHub'
+  },
+  {
+    title: 'wlmount',
+    meta: 'Side experiment · Vibe-coded · Shell script',
+    description:
+      'A bash utility that automates cryptsetup decryption, LVM activation, and mounting of LUKS-encrypted drives inside WSL2.',
+    points: [
+      'LUKS partition auto-detection with LVM physical and logical volume discovery inside the encrypted container',
+      'Skips all ownership changes on system and boot drives, and prompts before recursive permission changes on data partitions',
+      'Clean teardown unmounts the filesystem, deactivates LVM groups, and closes the LUKS mapper before detaching the disk'
+    ],
+    tags: ['Shell', 'WSL2', 'LUKS', 'LVM'],
+    href: 'https://github.com/yousefmrashad/wlmount',
+    linkLabel: 'View wlmount on GitHub'
   }
 ];
