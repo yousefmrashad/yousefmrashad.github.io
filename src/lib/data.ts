@@ -96,19 +96,19 @@ export const background = [
 export const skillGroups = [
   {
     title: 'Backend and data',
-    skills: ['Python', 'FastAPI', 'REST APIs', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Celery', 'RabbitMQ']
+    skills: ['Python', 'Rust Fundamentals', 'FastAPI', 'REST APIs', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Celery', 'RabbitMQ']
   },
   {
     title: 'AI and retrieval',
-    skills: ['LLM applications', 'RAG architectures', 'LangGraph', 'LangChain', 'pgvector', 'Weaviate', 'TEI embeddings and reranking']
+    skills: ['LLM applications', 'RAG architectures', 'LangGraph', 'LangChain', 'Hugging Face Transformers', 'pgvector', 'Weaviate', 'TEI embeddings and reranking']
   },
   {
     title: 'ML and deep learning',
-    skills: ['Advanced deep learning with PyTorch', 'Fine-tuning and quantization', 'Hugging Face ecosystem', 'Scikit-learn']
+    skills: ['Advanced deep learning with PyTorch', 'Fine-tuning and quantization', 'Hugging Face ecosystem', 'Statistical machine learning', 'Scikit-learn']
   },
   {
     title: 'Cloud and infrastructure',
-    skills: ['AWS', 'Infrastructure as code (Pulumi)', 'Docker', 'Kubernetes']
+    skills: ['AWS', 'Infrastructure as code (Pulumi)', 'Docker', 'Kubernetes', 'CI/CD (GitHub Actions)', 'Linux']
   }
 ];
 
