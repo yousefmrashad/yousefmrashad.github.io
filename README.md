@@ -1,8 +1,20 @@
-# Yousef Rashad portfolio
+# Yousef Rashad — Portfolio
 
-A static portfolio built with SvelteKit and the static adapter: a continuous main page (experience, projects, background, skills, certifications, contact) and a separate side-experiments page at `/toying`.
+**Live:** [yousefmrashad.github.io](https://yousefmrashad.github.io/) · Side experiments: [`/toying`](https://yousefmrashad.github.io/toying)
 
-## Commands
+Personal portfolio of Yousef Rashad, AI and ML Engineer: a continuous one-page flow through experience, projects, background, skills, and certifications, with a separate page for side experiments. The site is fully prerendered to static HTML/CSS at build time.
+
+## Built with
+
+- [SvelteKit](https://kit.svelte.dev) with the static adapter, TypeScript, and Vite
+- Fraunces, Source Serif 4, and IBM Plex Mono via Google Fonts
+- GitHub Actions deploying the production build to GitHub Pages
+
+## Deployment
+
+Pushes to `main` build and publish via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml); pull requests targeting `main` build only, as a CI check. The production build is written to `build/` and can be served by any static host.
+
+## Run locally
 
 ```bash
 npm install
@@ -11,6 +23,9 @@ npm run build
 npm run preview
 ```
 
-The production build is written to `build/` and can be served by any static host. It deploys to GitHub Pages from `main` via GitHub Actions (`.github/workflows/deploy.yml`): pushes to `main` build and publish, pull requests build only.
+## Structure
 
-Public copy lives in `src/lib/data.ts`. The main page is `src/routes/+page.svelte`, side experiments live in `src/routes/toying/+page.svelte`, and shared layout and styles are in `src/routes/+layout.svelte` and `src/app.css`.
+- Public copy lives in `src/lib/data.ts` — profile, projects, skills, certifications, and side experiments
+- Main page: `src/routes/+page.svelte`
+- Side experiments: `src/routes/toying/+page.svelte`
+- Shared layout, theme toggle, and styles: `src/routes/+layout.svelte` and `src/app.css`
