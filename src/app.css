@@ -950,17 +950,34 @@ html.rail-dragging * {
 }
 
 .site-footer {
-  padding-block: 0.5rem 2.6rem;
+  padding-bottom: 2.6rem;
 }
 
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 0.6rem 2rem;
   justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
   font-family: var(--mono);
   font-size: 0.76rem;
   color: var(--muted);
+}
+
+.footer-top {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.footer-top:hover {
+  color: var(--accent-dark);
 }
 
 html.reveal-on .reveal {

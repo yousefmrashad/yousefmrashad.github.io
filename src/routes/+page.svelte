@@ -221,6 +221,8 @@
       <p class="hero-exits">
         <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         <span aria-hidden="true">·</span>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <span aria-hidden="true">·</span>
         <a href={`mailto:${profile.email}`}>Email me ↗</a>
       </p>
     </div>
