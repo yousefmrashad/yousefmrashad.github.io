@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Yousef Rashad',
-  role: 'AI & ML Engineer and MSc Researcher in Computer Engineering',
+  role: 'AI & ML Engineer and MSc Researcher',
   location: 'Based in Egypt',
   availability: 'Open to remote roles and relocation',
   email: 'yousefmrashad@proton.me',
@@ -10,13 +10,14 @@ export const profile = {
 
 export const experience = {
   title: 'CyberDefenders',
-  meta: 'September 2025 to February 2026 · AI and Automation Engineer',
+  role: 'AI and Automation Engineer',
+  meta: 'September 2025 to February 2026',
   detail:
     'I worked at CyberDefenders from September 2025 to February 2026 as an AI and Automation Engineer, contributing to production AI systems, including agentic workflows, and to cloud automation for a cybersecurity training platform. I was responsible for the full lifecycle of these initiatives, from research and evaluation through architectural design and implementation.'
 };
 
 export const heroFacts = [
-  { label: 'Education', value: 'BSc 4.0 GPA with Honours, MSc in progress' },
+  { label: 'Education', value: 'BSc 4.0 GPA with Honours, MSc candidate focusing on AI and deep learning' },
   { label: 'Focus', value: 'Autonomous and embodied AI, retrieval-augmented and agentic LLM systems, and production Python services' },
   { label: 'Availability', value: 'Based in Egypt. Remote roles or relocation, immediate start' }
 ];
@@ -78,7 +79,7 @@ export const projects: Project[] = [
 export const background = [
   {
     title: 'MSc in Computer Engineering',
-    institution: 'Mansoura University',
+    institution: 'Mansoura University · Ongoing',
     detail:
       'Pre-master’s diploma completed. Research direction: world modeling, representation learning, embodied and autonomous systems.',
     subline:

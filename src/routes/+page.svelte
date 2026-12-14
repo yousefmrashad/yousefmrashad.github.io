@@ -212,7 +212,7 @@
 <section class="hero">
   <div class="shell hero-grid">
     <div class="reveal">
-      <p class="eyebrow">AI &amp; ML Engineer · MSc Researcher in Computer Engineering</p>
+      <p class="eyebrow">AI &amp; ML Engineer · MSc Researcher</p>
       <h1 aria-label={profile.name}>
         {#each profile.name.split('') as ch, i}
           <span class="hero-name-letter" style="--i:{i}" aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
@@ -252,6 +252,7 @@
       <article class="entry reveal">
         <div>
           <h3>{experience.title}</h3>
+          <p class="entry-role">{experience.role}</p>
           <p class="entry-institution">{experience.meta}</p>
         </div>
         <div class="entry-body">
@@ -372,7 +373,7 @@
       </h2>
     </div>
 
-    <div class="entries">
+    <div class="entries cert-entries">
       {#each certifications as certification, i}
         <article class="entry cert-entry reveal" style="--i:{i}">
           <div>
