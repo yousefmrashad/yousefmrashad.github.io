@@ -24,7 +24,7 @@
   --content-left: clamp(1.25rem, 4vw, 3.5rem);
   --radius: 18px;
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --text: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --text: 'Newsreader', Georgia, 'Times New Roman', serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
@@ -353,7 +353,10 @@ html.rail-dragging * {
 }
 
 .hero-grid {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
 }
 
 .eyebrow {
@@ -383,6 +386,40 @@ html.rail-dragging * {
   animation-delay: calc(var(--i) * 45ms);
 }
 
+.hero-lede {
+  margin: 2.4rem 0 0;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.hero-lede::first-letter {
+  float: left;
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 3.4em;
+  line-height: 0.82;
+  color: var(--accent-dark);
+  padding-right: 0.12em;
+  padding-top: 0.06em;
+}
+
+.hero-lede-ask {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px dotted var(--sage);
+  padding-bottom: 0.12em;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.hero-lede-ask:hover {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent-dark);
+}
+
 .hero-exits {
   display: flex;
   align-items: center;
@@ -410,6 +447,7 @@ html.rail-dragging * {
 }
 
 .facts {
+  grid-column: 1 / -1;
   margin-top: 2.8rem;
   border-top: 1px solid var(--line);
   padding-top: 1.4rem;
@@ -676,6 +714,7 @@ html.rail-dragging * {
 .entry .entry-subline {
   color: var(--muted);
   font-size: 0.92rem;
+  font-style: italic;
   margin-top: 0.6rem;
 }
 
@@ -732,6 +771,7 @@ html.rail-dragging * {
 .toying-intro {
   color: var(--ink-soft);
   font-size: 1.05rem;
+  font-style: italic;
   max-width: 36rem;
   margin: 1rem 0 2.5rem;
 }
@@ -862,6 +902,10 @@ html.rail-dragging * {
   color: var(--contact-muted);
   margin: 0;
   max-width: 34rem;
+}
+
+.contact-panel > div:first-child > p:not(.eyebrow) {
+  font-style: italic;
 }
 
 .contact-links {

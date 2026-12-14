@@ -225,6 +225,8 @@
       </p>
     </div>
 
+    <p class="hero-lede reveal">{profile.lede} <a class="hero-lede-ask" href="#contact">{profile.ledeAsk}</a></p>
+
     <aside class="facts reveal" aria-label="Profile facts">
       <h2>At a glance</h2>
       <dl>
