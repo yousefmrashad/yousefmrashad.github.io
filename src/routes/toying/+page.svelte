@@ -1,29 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { toyingProjects } from '#lib/data';
-
-  onMount(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
-
-    document.documentElement.classList.add('reveal-on');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12 }
-    );
-
-    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  });
+  import { reveal } from '#lib/reveal';
 </script>
 
 <svelte:head>
@@ -35,11 +12,11 @@
     <a class="back-link" href="/">← Back to the main page</a>
   </p>
 
-  <div class="reveal">
+  <div class="reveal" use:reveal>
     <p class="eyebrow">Side experiments</p>
     <h1 aria-label="What I’m toying with">
       {#each 'What I’m toying with'.split('') as ch, i}
-        <span class="toying-title-letter" style="--i:{i}" aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
+        <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
       {/each}
     </h1>
     <p class="toying-intro">
@@ -49,10 +26,10 @@
 
   <div class="entries">
     {#each toyingProjects as project, i}
-      <article class="entry reveal" style="--i:{i}">
+      <article class="entry reveal" use:reveal style="--i:{i}">
         <div>
           <h3>{project.title}</h3>
-          <p class="entry-institution">{project.meta}</p>
+          <p class="entry-meta">{project.meta}</p>
         </div>
         <div class="entry-body">
           <p>{project.description}</p>

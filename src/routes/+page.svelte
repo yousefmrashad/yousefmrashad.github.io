@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { background, certifications, experience, heroFacts, profile, projects, skillGroups } from '#lib/data';
+  import { reveal } from '#lib/reveal';
 
   const stops = [
     { id: 'top', label: 'Intro' },
@@ -123,30 +124,9 @@
     window.addEventListener('resize', updateActiveFromScroll);
     updateActiveFromScroll();
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let observer: IntersectionObserver | undefined;
-    if (!reduceMotion) {
-      document.documentElement.classList.add('reveal-on');
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in');
-              observer?.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.12 }
-      );
-
-      document.querySelectorAll('.reveal').forEach((element) => observer?.observe(element));
-    }
-
     return () => {
       window.removeEventListener('scroll', updateActiveFromScroll);
       window.removeEventListener('resize', updateActiveFromScroll);
-      observer?.disconnect();
       if (fadeTimer) clearTimeout(fadeTimer);
       if (labelTimer) clearTimeout(labelTimer);
       document.documentElement.classList.remove('rail-dragging');
@@ -211,11 +191,11 @@
 
 <section class="hero">
   <div class="shell hero-grid">
-    <div class="reveal">
+    <div class="reveal" use:reveal>
       <p class="eyebrow">AI &amp; ML Engineer · MSc Researcher</p>
       <h1 aria-label={profile.name}>
         {#each profile.name.split('') as ch, i}
-          <span class="hero-name-letter" style="--i:{i}" aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
+          <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
         {/each}
       </h1>
       <p class="hero-exits">
@@ -227,9 +207,9 @@
       </p>
     </div>
 
-    <p class="hero-lede reveal">{profile.lede} <a class="hero-lede-ask" href="#contact">{profile.ledeAsk}</a></p>
+    <p class="hero-lede reveal" use:reveal>{profile.lede} <a class="hero-lede-ask" href="#contact">{profile.ledeAsk}</a></p>
 
-    <aside class="facts reveal" aria-label="Profile facts">
+    <aside class="facts reveal" use:reveal aria-label="Profile facts">
       <h2>At a glance</h2>
       <dl>
         {#each heroFacts as fact, i}
@@ -245,19 +225,19 @@
 
 <section class="section" id="experience">
   <div class="shell">
-    <div class="section-heading reveal">
+    <div class="section-heading reveal" use:reveal>
       <h2 aria-label="Experience">
         {#each 'Experience'.split('') as ch, i}
-          <span class="section-title-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
+          <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
         {/each}
       </h2>
     </div>
     <div class="entries">
-      <article class="entry reveal">
+      <article class="entry reveal" use:reveal>
         <div>
           <h3>{experience.title}</h3>
           <p class="entry-role">{experience.role}</p>
-          <p class="entry-institution">{experience.meta}</p>
+          <p class="entry-meta">{experience.meta}</p>
         </div>
         <div class="entry-body">
           <p>{experience.detail}</p>
@@ -269,17 +249,17 @@
 
 <section class="section" id="projects">
   <div class="shell">
-    <div class="section-heading reveal">
+    <div class="section-heading reveal" use:reveal>
       <h2 aria-label="Projects">
         {#each 'Projects'.split('') as ch, i}
-          <span class="section-title-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
+          <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
         {/each}
       </h2>
     </div>
 
     <div class="projects-grid">
       {#each projects as project, i}
-        <article class="project-card reveal" style="--i:{i}">
+        <article class="project-card reveal" use:reveal style="--i:{i}">
           <p class="project-meta">{project.meta}</p>
           <h3>{project.title}</h3>
           <p>{project.description}</p>
@@ -302,7 +282,7 @@
     <p class="toying-link">
       <a href="/toying" aria-label="What I’m toying with, side experiments">
         <span class="psst">psst.</span>
-        <span class="toying-link-text">what I’m toying with</span>
+        <span>what I’m toying with</span>
         <span class="psst-arrow" aria-hidden="true">↗</span>
       </a>
     </p>
@@ -311,20 +291,20 @@
 
 <section class="section" id="background">
   <div class="shell">
-    <div class="section-heading reveal">
+    <div class="section-heading reveal" use:reveal>
       <h2 aria-label="Background">
         {#each 'Background'.split('') as ch, i}
-          <span class="section-title-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
+          <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
         {/each}
       </h2>
     </div>
 
     <div class="entries">
       {#each background as entry, i}
-        <article class="entry reveal" style="--i:{i}">
+        <article class="entry reveal" use:reveal style="--i:{i}">
           <div>
             <h3>{entry.title}</h3>
-            <p class="entry-institution">{entry.institution}</p>
+            <p class="entry-meta">{entry.institution}</p>
           </div>
           <div class="entry-body">
             <p>{entry.detail}</p>
@@ -340,20 +320,20 @@
 
 <section class="section" id="skills">
   <div class="shell">
-    <div class="section-heading reveal">
+    <div class="section-heading reveal" use:reveal>
       <h2 aria-label="Skills">
         {#each 'Skills'.split('') as ch, i}
-          <span class="section-title-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
+          <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
         {/each}
       </h2>
     </div>
 
     <div class="skills-grid">
       {#each skillGroups as group}
-        <article class="skill-group reveal">
+        <article class="skill-group reveal" use:reveal>
           <h3 class="skill-title" aria-label={group.title}>
             {#each group.title.split('') as ch, i}
-              <span class="skill-title-letter" style="--i:{i}" aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
+              <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
             {/each}
           </h3>
           <ul class="skill-chips">
@@ -369,20 +349,20 @@
 
 <section class="section" id="certifications">
   <div class="shell">
-    <div class="section-heading reveal">
+    <div class="section-heading reveal" use:reveal>
       <h2 aria-label="Certifications">
         {#each 'Certifications'.split('') as ch, i}
-          <span class="section-title-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
+          <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch}</span>
         {/each}
       </h2>
     </div>
 
     <div class="entries cert-entries">
       {#each certifications as certification, i}
-        <article class="entry cert-entry reveal" style="--i:{i}">
+        <article class="entry cert-entry reveal" use:reveal style="--i:{i}">
           <div>
             <h3>{certification.title}</h3>
-            <p class="entry-institution">{certification.meta}</p>
+            <p class="entry-meta">{certification.meta}</p>
           </div>
           <div class="entry-body">
             {#if certification.href}
@@ -399,7 +379,7 @@
 
 <section class="section" id="contact">
   <div class="shell">
-    <div class="contact-panel reveal">
+    <div class="contact-panel reveal" use:reveal>
       <div>
         <p class="eyebrow">Contact</p>
         <h2>Let’s talk about the role.</h2>
