@@ -23,6 +23,7 @@
   --rail-space: 7rem;
   --content-left: clamp(1.25rem, 4vw, 3.5rem);
   --radius: 18px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --text: 'Newsreader', Georgia, 'Times New Roman', serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -220,7 +221,7 @@ a:hover {
   width: 2px;
   border-radius: 999px;
   background: var(--accent);
-  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: height 0.35s var(--ease-out);
 }
 
 .side-rail.dragging .side-fill {
@@ -285,7 +286,7 @@ a:hover {
   cursor: grab;
   z-index: 3;
   pointer-events: none;
-  transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s ease, width 0.25s ease,
+  transition: top 0.35s var(--ease-out), transform 0.18s ease, width 0.25s ease,
     background-color 0.25s ease;
 }
 
@@ -310,7 +311,7 @@ a:hover {
 
 .side-letter {
   display: inline-block;
-  animation: rail-letter-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: rail-letter-in 0.5s var(--ease-out) backwards;
   animation-delay: calc(var(--i) * 35ms);
 }
 
@@ -377,13 +378,9 @@ html.rail-dragging * {
   margin: 0 0 1rem;
 }
 
-.hero-name-letter {
-  display: inline-block;
-}
-
-.hero-grid .reveal.in .hero-name-letter {
-  animation: skill-letter-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--i) * 45ms);
+.hero-grid .animated-letter {
+  --letter-duration: 0.6s;
+  --letter-step: 45ms;
 }
 
 .hero-lede {
@@ -475,7 +472,7 @@ html.rail-dragging * {
 }
 
 .facts.in dl > div {
-  animation: fact-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: fact-in 0.5s var(--ease-out) backwards;
   animation-delay: calc(var(--i) * 110ms);
 }
 
@@ -518,13 +515,8 @@ html.rail-dragging * {
   margin: 0;
 }
 
-.section-title-letter {
-  display: inline-block;
-}
-
-.section-heading.in .section-title-letter {
-  animation: skill-letter-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--i) * 35ms);
+.section-heading .animated-letter {
+  --letter-step: 35ms;
 }
 
 .projects-grid {
@@ -693,11 +685,11 @@ html.rail-dragging * {
   margin: 0.35rem 0 0;
 }
 
-.entry-role + .entry-institution {
+.entry-role + .entry-meta {
   margin-top: 0.2rem;
 }
 
-.entry-institution {
+.entry-meta {
   font-family: var(--mono);
   font-size: 0.78rem;
   letter-spacing: 0.06em;
@@ -759,13 +751,8 @@ html.rail-dragging * {
   margin: 0;
 }
 
-.toying-title-letter {
-  display: inline-block;
-}
-
-.toying .reveal.in .toying-title-letter {
-  animation: skill-letter-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--i) * 28ms);
+.toying .animated-letter {
+  --letter-step: 28ms;
 }
 
 .toying-intro {
@@ -811,16 +798,21 @@ html.rail-dragging * {
   margin: 0 0 1rem;
 }
 
-.skill-title-letter {
+.skill-group .animated-letter {
+  --letter-step: 30ms;
+}
+
+/* Shared letter animation; contexts only set --letter-duration/--letter-step. */
+.animated-letter {
   display: inline-block;
 }
 
-.skill-group.in .skill-title-letter {
-  animation: skill-letter-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--i) * 30ms);
+.in .animated-letter {
+  animation: letter-in var(--letter-duration, 0.55s) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * var(--letter-step, 30ms));
 }
 
-@keyframes skill-letter-in {
+@keyframes letter-in {
   from {
     opacity: 0;
     transform: translateY(10px) rotate(6deg);
@@ -854,7 +846,7 @@ html.rail-dragging * {
 }
 
 .skill-group.in .skill-chip {
-  animation: chip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: chip-in 0.45s var(--ease-out) backwards;
   animation-delay: calc(var(--i) * 45ms + 120ms);
 }
 
@@ -927,7 +919,7 @@ html.rail-dragging * {
 }
 
 .contact-panel.in .contact-links a {
-  animation: contact-link-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: contact-link-in 0.5s var(--ease-out) backwards;
   animation-delay: calc(var(--i) * 120ms);
 }
 
@@ -1110,11 +1102,8 @@ html.reveal-on .reveal.in {
   }
 
   .side-letter,
-  .skill-title-letter,
+  .animated-letter,
   .skill-chip,
-  .section-title-letter,
-  .hero-name-letter,
-  .toying-title-letter,
   .facts.in dl > div,
   .contact-panel.in .contact-links a {
     animation: none !important;
