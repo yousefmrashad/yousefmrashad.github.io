@@ -75,6 +75,24 @@
   --contact-note: #93A69B;
 }
 
+/* During an explicit theme toggle only (class added by +layout.svelte):
+   morph theme colors smoothly instead of snapping. Scoped to
+   no-preference so reduced-motion users keep the instant switch. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition:
+      background-color 0.35s var(--ease-out),
+      color 0.35s var(--ease-out),
+      border-color 0.35s var(--ease-out),
+      outline-color 0.35s var(--ease-out),
+      fill 0.35s var(--ease-out),
+      stroke 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out) !important;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

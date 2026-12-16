@@ -7,17 +7,36 @@
 
   const year = new Date().getFullYear();
   let isDark = $state(false);
+  let themeSwitchTimer: ReturnType<typeof setTimeout> | undefined;
 
   onMount(() => {
     isDark = document.documentElement.dataset.theme === 'dark';
+
+    return () => {
+      if (themeSwitchTimer) clearTimeout(themeSwitchTimer);
+      document.documentElement.classList.remove('theme-switching');
+    };
   });
 
   function toggleTheme() {
+    const root = document.documentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduceMotion) {
+      root.classList.add('theme-switching');
+      void root.offsetWidth; // flush styles so the transition is armed before colors change
+    }
+
     isDark = !isDark;
-    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    root.dataset.theme = isDark ? 'dark' : 'light';
     try {
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     } catch (e) {}
+
+    if (!reduceMotion) {
+      clearTimeout(themeSwitchTimer);
+      themeSwitchTimer = setTimeout(() => root.classList.remove('theme-switching'), 400);
+    }
   }
 
   function scrollToTop() {
