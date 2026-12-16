@@ -378,6 +378,11 @@ html.rail-dragging * {
   margin: 0 0 1rem;
 }
 
+.hero-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .hero-grid .animated-letter {
   --letter-duration: 0.6s;
   --letter-step: 45ms;
