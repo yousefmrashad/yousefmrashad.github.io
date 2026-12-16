@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Yousef Rashad',
-  lede: "Production AI engineering is my day work. World modeling and embodied systems are where my research is headed. I bring engineering rigor and academic depth, and",
+  lede: "Building AI-powered systems is the work my hands know best. World modeling and embodied systems are where my research is headed. I bring engineering rigor and academic depth, and",
   ledeAsk: "I'm looking for opportunities where I can put both to use on novel problems.",
   role: 'AI & ML Engineer and MSc Researcher',
   location: 'Based in Egypt',
