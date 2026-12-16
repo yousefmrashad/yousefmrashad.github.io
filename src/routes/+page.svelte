@@ -136,6 +136,21 @@
 
 <svelte:head>
   <title>Yousef Rashad | AI &amp; ML Engineer</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yousef Rashad | AI &amp; ML Engineer" />
+  <meta
+    property="og:description"
+    content="Portfolio of Yousef Rashad, AI and ML engineer and MSc researcher based in Egypt."
+  />
+  <meta property="og:url" content="https://yousefmrashad.github.io/" />
+  <meta property="og:image" content="https://yousefmrashad.github.io/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yousef Rashad | AI &amp; ML Engineer" />
+  <meta
+    name="twitter:description"
+    content="Portfolio of Yousef Rashad, AI and ML engineer and MSc researcher based in Egypt."
+  />
+  <meta name="twitter:image" content="https://yousefmrashad.github.io/og-image.png" />
 </svelte:head>
 
 <div id="top"></div>
