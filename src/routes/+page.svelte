@@ -13,6 +13,14 @@
     { id: 'contact', label: 'Contact' }
   ];
 
+  // Group the hero name by word (keeping the global letter index for the
+  // stagger) so each word stays intact instead of breaking between letters.
+  const heroNameWords = profile.name.split(' ').map((word, wordIndex, words) => {
+    const start = words.slice(0, wordIndex).reduce((sum, previous) => sum + previous.length + 1, 0);
+
+    return word.split('').map((ch, charIndex) => ({ ch, index: start + charIndex }));
+  });
+
   let activeIndex = $state(0);
   let thumbPct = $state(0);
   let dragging = $state(false);
@@ -209,8 +217,13 @@
     <div class="reveal" use:reveal>
       <p class="eyebrow">AI &amp; ML Engineer · MSc Researcher</p>
       <h1 aria-label={profile.name}>
-        {#each profile.name.split('') as ch, i}
-          <span class="animated-letter" style="--i:{i}" aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
+        {#each heroNameWords as letters, wordIndex}
+          <span class="hero-word" aria-hidden="true">
+            {#each letters as letter}
+              <span class="animated-letter" style="--i:{letter.index}">{letter.ch}</span>
+            {/each}
+          </span>
+          {#if wordIndex < heroNameWords.length - 1}{' '}{/if}
         {/each}
       </h1>
       <p class="hero-exits">
