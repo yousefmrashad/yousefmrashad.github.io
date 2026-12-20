@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { toyingProjects } from '#lib/data';
+  import { profile, toyingProjects } from '#lib/data';
   import { reveal } from '#lib/reveal';
 </script>
 
 <svelte:head>
-  <title>What I’m toying with | Yousef Rashad</title>
+  <title>What I’m toying with | {profile.name}</title>
 </svelte:head>
 
 <div class="shell toying">

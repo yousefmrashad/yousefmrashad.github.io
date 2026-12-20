@@ -1,3 +1,12 @@
+export const site = {
+  title: 'Yousef Rashad | AI & ML Engineer',
+  description: 'Portfolio of Yousef Rashad, AI and ML engineer and MSc researcher based in Egypt.',
+  metaDescription:
+    'Yousef Rashad is an AI and ML engineer and MSc researcher, based in Egypt and open to remote roles and relocation.',
+  url: 'https://yousefmrashad.github.io/',
+  ogImage: 'https://yousefmrashad.github.io/og-image.png'
+};
+
 export const profile = {
   name: 'Yousef Rashad',
   lede: "Building AI-powered systems is the work my hands know best. World modeling and embodied systems are where my research is headed. I bring engineering rigor and academic depth, and",

@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../app.css';
   import { onMount } from 'svelte';
-  import { profile } from '#lib/data';
+  import { profile, site } from '#lib/data';
 
   let { children } = $props();
 
@@ -47,6 +47,10 @@
     }
   }
 </script>
+
+<svelte:head>
+  <meta name="description" content={site.metaDescription} />
+</svelte:head>
 
 <a class="skip-link" href="#main">Skip to content</a>
 

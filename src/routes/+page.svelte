@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { background, certifications, experience, heroFacts, profile, projects, skillGroups } from '#lib/data';
+  import { background, certifications, experience, heroFacts, profile, projects, site, skillGroups } from '#lib/data';
   import { reveal } from '#lib/reveal';
 
   const stops = [
@@ -143,22 +143,16 @@
 </script>
 
 <svelte:head>
-  <title>Yousef Rashad | AI &amp; ML Engineer</title>
+  <title>{site.title}</title>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Yousef Rashad | AI &amp; ML Engineer" />
-  <meta
-    property="og:description"
-    content="Portfolio of Yousef Rashad, AI and ML engineer and MSc researcher based in Egypt."
-  />
-  <meta property="og:url" content="https://yousefmrashad.github.io/" />
-  <meta property="og:image" content="https://yousefmrashad.github.io/og-image.png" />
+  <meta property="og:title" content={site.title} />
+  <meta property="og:description" content={site.description} />
+  <meta property="og:url" content={site.url} />
+  <meta property="og:image" content={site.ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Yousef Rashad | AI &amp; ML Engineer" />
-  <meta
-    name="twitter:description"
-    content="Portfolio of Yousef Rashad, AI and ML engineer and MSc researcher based in Egypt."
-  />
-  <meta name="twitter:image" content="https://yousefmrashad.github.io/og-image.png" />
+  <meta name="twitter:title" content={site.title} />
+  <meta name="twitter:description" content={site.description} />
+  <meta name="twitter:image" content={site.ogImage} />
 </svelte:head>
 
 <div id="top"></div>
