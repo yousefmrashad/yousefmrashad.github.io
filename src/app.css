@@ -18,7 +18,6 @@
   --contact-line: rgba(234, 236, 235, 0.28);
   --contact-accent: #9DBCA4;
   --contact-note: #93A69B;
-  --max: 1120px;
   /* Right gutter kept clear for the fixed side rail and its label. */
   --rail-space: 7rem;
   --content-left: clamp(1.25rem, 4vw, 3.5rem);
@@ -149,8 +148,10 @@ a:hover {
 }
 
 .shell {
-  width: min(100% - var(--content-left) - var(--rail-space), var(--max));
-  margin-inline: var(--content-left) auto;
+  /* Full width minus gutters, capped at 1920px. Left-anchored below the
+     cap; once the cap bites, the left margin grows to keep it centered. */
+  width: min(calc(100% - var(--content-left) - var(--rail-space)), 1920px);
+  margin-inline: max(var(--content-left), calc((100% - 1920px) / 2)) auto;
 }
 
 .theme-toggle {

@@ -73,17 +73,18 @@ export const projects: Project[] = [
     linkLabel: 'View Bookipedia on GitHub'
   },
   {
-    title: 'ScreenSeekeR',
-    meta: 'Visual grounding utility',
+    title: 'ELLIPSE Essay Scoring Robustness',
+    meta: 'LLM-as-judge manipulation study',
     description:
-      'A Python automation utility for visual grounding. It takes a natural language description and locates the matching element on screen using a vision language model.',
+      'A robustness study of whether criterion-level LLM essay scoring stays stable when essays are padded, prompt-injected, or vocabulary-inflated.',
     points: [
-      'Accepts a natural language description of a screen element',
-      'Uses a vision language model to find the element on screen'
+      'Scored 1,297 held-out essays in four versions with one frozen scorer (5,188 calls)',
+      'Prompt tuned with DSPy/MIPROv2 and frozen before held-out scoring',
+      'Paired Wilcoxon tests, bootstrap CIs, QWK/MAE against human raters'
     ],
-    tags: ['Gemini API', 'Pydantic', 'PyAutoGUI'],
-    href: 'https://github.com/yousefmrashad/screenseeker',
-    linkLabel: 'View ScreenSeekeR on GitHub'
+    tags: ['Research', 'DSPy', 'SciPy'],
+    href: 'https://github.com/yousefmrashad/ellipse-essay-scoring-robustness',
+    linkLabel: 'View ELLIPSE study on GitHub'
   }
 ];
 
@@ -112,7 +113,7 @@ export const skillGroups = [
   },
   {
     title: 'AI and retrieval',
-    skills: ['LLM applications', 'RAG architectures', 'LangGraph', 'LangChain', 'Hugging Face Transformers', 'pgvector', 'Weaviate', 'TEI embeddings and reranking']
+    skills: ['LLM applications', 'RAG architectures', 'LangGraph', 'LangChain', 'DSPy', 'Hugging Face Transformers', 'pgvector', 'Weaviate', 'TEI embeddings and reranking']
   },
   {
     title: 'ML and deep learning',
