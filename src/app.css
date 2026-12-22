@@ -582,6 +582,12 @@ html.rail-dragging * {
   margin: 0 0 0.7rem;
 }
 
+@media (min-width: 921px) {
+  .project-card h3 {
+    min-height: calc(2 * 1.15em);
+  }
+}
+
 .project-card p {
   margin: 0 0 1rem;
   color: var(--ink-soft);
