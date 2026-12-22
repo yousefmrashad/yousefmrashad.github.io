@@ -7,7 +7,7 @@ Personal portfolio of Yousef Rashad, AI and ML Engineer: a continuous one-page f
 ## Built with
 
 - [SvelteKit](https://kit.svelte.dev) with the static adapter, TypeScript, and Vite
-- Fraunces, Source Serif 4, and IBM Plex Mono via Google Fonts
+- Fraunces, Newsreader, and IBM Plex Mono via Google Fonts
 - GitHub Actions deploying the production build to GitHub Pages
 
 ## Deployment
@@ -25,7 +25,13 @@ npm run preview
 
 ## Structure
 
-- Public copy lives in `src/lib/data.ts` — profile, projects, skills, certifications, and side experiments
+- Public copy lives in `src/lib/data.ts` — site metadata, profile, projects, skills, certifications, and side experiments
+- Shared scroll-reveal action: `src/lib/reveal.ts`
 - Main page: `src/routes/+page.svelte`
 - Side experiments: `src/routes/toying/+page.svelte`
 - Shared layout, theme toggle, and styles: `src/routes/+layout.svelte` and `src/app.css`
+- Static assets served at the site root, including the social preview image and favicon: `static/`
+
+## License
+
+Split license: the software and code are licensed under AGPL-3.0-or-later, while the personal content, branding, and assets are All Rights Reserved. See [`LICENSE`](LICENSE) for the full terms.
